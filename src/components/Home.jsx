@@ -18,16 +18,6 @@ const Home = () => {
       className="relative scroll-mt-24 px-4 pb-5 pt-20 md:px-8 md:pt-20"
     >
 
-
-{/* Bandeau portfolio en construction */}
-<div className="mx-auto mb-5 flex w-fit max-w-[95%] items-center gap-3 rounded-full border border-[#F23850]/20 bg-[#FFF0F2] px-4 py-2.5 text-[#1B00C9] shadow-sm">
-  <span className="text-lg text-[#F23850]">✿</span>
-  <p className="text-center text-xs font-medium leading-relaxed">
-    <span className="font-bold">Site web en construction !</span>{" "}
-    Le site évolue progressivement, certains contenus seront bientôt complétés.
-  </p>
-</div>
-
       
       <div className="relative mx-auto min-h-[440px] max-w-7xl overflow-hidden rounded-[1.5rem] bg-[#1B00C9] text-white md:min-h-[470px]">
 
