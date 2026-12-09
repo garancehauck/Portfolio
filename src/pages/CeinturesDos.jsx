@@ -9,6 +9,7 @@ import {
   Activity,
   FlaskConical,
   Image as ImageIcon,
+  FileCheck,
 } from "lucide-react";
 
 const stages = [
@@ -58,6 +59,20 @@ const visuals = [
   {
     label: "Version actuelle",
     image: `${import.meta.env.BASE_URL}assets/images/proto_final_lombaire.png`,
+  },
+  
+];
+
+const otherDevices = [
+  {
+    title: "Exorachis thoracique et cervical",
+    description:
+      "Association d’un exorachis thoracique et d’un complément cervical. Le dispositif combine des pressions dynamiques, des ressorts et des vibrations, avec pour objectif de réduire les tensions et de favoriser un meilleur équilibre postural.",
+  },
+  {
+    title: "Genouillère vibrante",
+    description:
+      "Un système de quatre coussinets exerce une pression douce autour de la rotule et des muscles de la cuisse. Un moteur intégré transmet des vibrations légères, afin d’associer action mécanique et stimulation vibratoire pour contribuer au confort du genou.",
   },
 ];
 
@@ -286,6 +301,93 @@ export default function CeinturesDos() {
 
       </section>
 
+    
+      {/* AUTRES DISPOSITIFS */}
+      <section className="mb-14">
+        <div className="mb-7 max-w-3xl">
+          <p className="section-kicker">Explorer d’autres pistes</p>
+
+          <h2 className="section-title">
+            D’autres dispositifs imaginés
+          </h2>
+
+          <p className="mt-3 text-sm leading-relaxed text-black/65 sm:text-base">
+            En parallèle du travail sur la ceinture lombaire, d’autres
+            dispositifs ont été imaginés autour de principes mécaniques
+            et vibratoires, appliqués à différentes zones du corps.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {/* EXORACHIS */}
+          <article className="soft-card overflow-hidden p-5 sm:p-6">
+            <div className="mb-5 flex h-[240px] items-center justify-center overflow-hidden rounded-2xl bg-[#F5F5F7] p-4">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/images/exorachis_cervical.png`}
+                alt="Exorachis thoracique et cervical"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+
+            <h3 className="mb-3 text-lg font-extrabold tracking-tight text-[#100A45]">
+              Exorachis thoracique et cervical
+            </h3>
+
+            <p className="text-sm leading-relaxed text-black/65">
+              Association d’un exorachis thoracique et d’un complément
+              cervical. Le dispositif combine des pressions dynamiques,
+              des ressorts et des vibrations, avec pour objectif de réduire
+              les tensions et de favoriser un meilleur équilibre postural.
+            </p>
+          </article>
+
+          {/* GENOUILLÈRE */}
+          <article className="soft-card overflow-hidden p-5 sm:p-6">
+            <div className="mb-5 flex h-[240px] items-center justify-center overflow-hidden rounded-2xl bg-[#F5F5F7] p-4">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/images/genouillere.png`}
+                alt="Genouillère vibrante"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+
+            <h3 className="mb-3 text-lg font-extrabold tracking-tight text-[#100A45]">
+              Genouillère vibrante
+            </h3>
+
+            <p className="text-sm leading-relaxed text-black/65">
+              Un système de quatre coussinets exerce une pression douce
+              autour de la rotule et des muscles de la cuisse. Un moteur
+              intégré transmet des vibrations légères, afin d’associer
+              action mécanique et stimulation vibratoire pour contribuer
+              au confort du genou.
+            </p>
+          </article>
+        </div>
+
+        {/* PRINCIPE COMMUN DES VIBRATIONS */}
+        <div className="mt-6 rounded-2xl border border-[#F23850]/15 bg-[#FFF0F2] p-5 sm:p-6">
+          <div className="mb-3 flex items-center gap-2">
+            <Activity size={19} className="text-[#F23850]" />
+            <h3 className="text-sm font-extrabold text-[#100A45]">
+              Le principe des vibrations
+            </h3>
+          </div>
+
+          <p className="text-sm leading-relaxed text-black/65">
+            L’hypothèse explorée repose sur l’idée que les vibrations
+            pourraient créer une forme de diversion sensorielle au niveau
+            des zones sollicitées. Elles chercheraient ainsi à limiter
+            la résistance du corps aux pressions mécaniques appliquées
+            par les dispositifs. Ce principe s’appuie sur des observations
+            expérimentales réalisées avec d’autres appareils utilisés
+            en kinésithérapie.
+          </p>
+        </div>
+      </section>
+      
+
+
       {/* SUITE DU PROJET */}
       <section className="rounded-3xl bg-[#1B00C9] px-6 py-9 text-white sm:px-9 sm:py-10">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white/65">
@@ -303,7 +405,7 @@ export default function CeinturesDos() {
           L’ambition était de passer d’une réalisation artisanale à un prototype
           mieux abouti, sans anticiper les résultats de futures évaluations.
         </p>
-
+        
         <div className="mt-6">
           <Link
             to="/"
@@ -314,7 +416,34 @@ export default function CeinturesDos() {
             Voir les autres projets
           </Link>
         </div>
+      
       </section>
+      
+      
+{/* PROTECTION DU PROJET */}
+  <div className="mt-6 rounded-2xl border border-[#F23850]/15 bg-white p-5 sm:p-6">
+  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1B00C9]/[0.07] text-[#1B00C9]">
+    <FileCheck size={22} />
+  </div>
+
+  <div>
+    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#F23850]">
+      Démarche de protection
+    </p>
+
+    <h3 className="mb-2 text-base font-extrabold text-[#100A45]">
+      Documentation du projet déposée auprès de l’INPI
+    </h3>
+
+    <p className="text-sm leading-relaxed text-black/65">
+      Les travaux de conception et la documentation associée aux ceintures
+      ont fait l’objet d’un dépôt auprès de l’Institut national de la
+      propriété industrielle (INPI), dans le cadre d’une démarche visant
+      à dater et à conserver une trace des éléments développés.
+    </p>
+  </div>
+</div>
+      
     </div>
   );
 }

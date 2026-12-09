@@ -84,23 +84,25 @@ const Carousel = ({ projects = [] }) => {
 
       {projects.length > 1 && (
         <>
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label={t("previous")}
-            className="absolute left-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#1B00C9]/20 bg-white text-[#1B00C9] shadow-md transition hover:bg-[#1B00C9] hover:text-white"
-          >
-            <ChevronLeft size={25} />
-          </button>
+         <button
+  type="button"
+  onClick={prevSlide}
+  aria-label={t("previous")}
+  className="absolute left-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#1B00C9]/20 bg-white/95 text-[#1B00C9] shadow-md transition hover:bg-[#1B00C9] hover:text-white sm:left-0 sm:h-11 sm:w-11"
+>
+  <ChevronLeft size={18} className="sm:hidden" />
+  <ChevronLeft size={25} className="hidden sm:block" />
+</button>
 
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label={t("next")}
-            className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#1B00C9]/20 bg-white text-[#1B00C9] shadow-md transition hover:bg-[#1B00C9] hover:text-white"
-          >
-            <ChevronRight size={25} />
-          </button>
+<button
+  type="button"
+  onClick={nextSlide}
+  aria-label={t("next")}
+  className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#1B00C9]/20 bg-white/95 text-[#1B00C9] shadow-md transition hover:bg-[#1B00C9] hover:text-white sm:right-0 sm:h-11 sm:w-11"
+>
+  <ChevronRight size={18} className="sm:hidden" />
+  <ChevronRight size={25} className="hidden sm:block" />
+</button>
 
           <div className="mt-6 flex justify-center gap-2">
             {projects.map((item, index) => (
