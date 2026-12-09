@@ -123,7 +123,7 @@ const GrandOralCitoyen = () => {
               alt="Capture d’écran de la page d’accueil du site Grand Oral Citoyen"
               className="w-full rounded-xl object-contain"
             />
-            <figcaption className="px-2 pb-1 pt-3 text-center text-xs text-white/60">
+           <figcaption className="gallery-caption px-2 pb-1 pt-3 text-center text-xs font-bold text-black/70">
               Aperçu de la page d’accueil
             </figcaption>
           </figure>
@@ -278,7 +278,7 @@ const GrandOralCitoyen = () => {
             alt="Capture d’écran de la page d’accueil de la partie administrateur du site Grand Oral Citoyen"
             className="max-h-[420px] w-full rounded-xl object-contain"
           />
-          <figcaption className="pt-3 text-center text-xs text-white/60">
+          <figcaption className="gallery-caption px-2 pb-1 pt-3 text-center text-xs font-bold text-black/70">
             Page d’accueil de l’espace administrateur
           </figcaption>
         </figure>
@@ -306,7 +306,7 @@ const GrandOralCitoyen = () => {
                 alt={`Capture d’écran : ${item.label} du site Grand Oral Citoyen`}
                 className="h-52 w-full rounded-xl bg-[#F5F5F7] object-contain sm:h-60"
               />
-              <figcaption className="px-2 pb-1 pt-3 text-center text-xs font-bold text-black/70">
+              <figcaption className="gallery-caption px-2 pb-1 pt-3 text-center text-xs font-bold text-black/70">
                 {item.label}
               </figcaption>
             </figure>
@@ -315,9 +315,9 @@ const GrandOralCitoyen = () => {
       </section>
 
       {/* BILAN */}
-      <section className="rounded-3xl bg-[#FDE9EC] px-5 py-8 sm:px-8 sm:py-9">
+      <section className="bilan-section rounded-3xl bg-[#FDE9EC] px-5 py-8 sm:px-8 sm:py-9">
         <p className="section-kicker !text-[#C52B45]">06 · Bilan</p>
-        <h2 className="section-title !text-black">
+        <h2 className="section-title bilan-title">
           Ce que ce projet m’a apporté
         </h2>
 

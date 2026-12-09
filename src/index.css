@@ -239,6 +239,7 @@ html {
 }
 
 
+
 /* ========================================
    MODE NUIT
 ======================================== */
@@ -255,12 +256,13 @@ html {
 .dark {
   color-scheme: dark;
   --site-background: #100A45;
-  --site-surface: #1B164F;
+  --site-surface: #211B5C;
   --site-text: #F5F3FF;
-  --site-muted: #C2BED8;
-  --site-border: rgba(255, 255, 255, 0.12);
+  --site-muted: #D0CBE8;
+  --site-border: rgba(255, 255, 255, 0.22);
 }
 
+/* Fond général */
 html,
 body,
 #root {
@@ -274,35 +276,65 @@ body {
   transition: background-color 250ms ease, color 250ms ease;
 }
 
-/* Fonds et textes principaux */
-.dark .soft-card {
-  background: var(--site-surface);
-  border-color: var(--site-border);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+/* Fond principal de l'application */
+.dark #root > div {
+  background-color: var(--site-background);
+  color: var(--site-text);
 }
 
-.dark .soft-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+/* Cartes et encadrés */
+.dark .soft-card,
+.dark [class~="bg-white"],
+.dark [class~="bg-[#F5F5F7]"] {
+  background-color: var(--site-surface) !important;
+  color: var(--site-text);
+  border: 1px solid var(--site-border);
 }
 
+/* Titres de sections */
 .dark .section-title {
-  color: #A99EFF;
+  color: #C0B7FF !important;
 }
 
+/* Petits titres et annotations */
 .dark .section-kicker,
 .dark .handwritten-note {
-  color: #FF8291;
+  color: #FF9AA6 !important;
 }
 
+/* Titres et textes bleus foncés */
+.dark [class*="text-[#100A45]"],
+.dark [class*="text-[#1B00C9]"],
+.dark [class*="text-[#171717]"],
+.dark [class*="text-blue-"],
+.dark [class*="text-indigo-"] {
+  color: #F5F3FF !important;
+}
+
+/* Textes secondaires */
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-gray-700 {
+  color: var(--site-muted) !important;
+}
+
+/* Paragraphes et listes */
+.dark p,
+.dark li,
+.dark label {
+  color: var(--site-text);
+}
+
+/* Liens */
 .dark .arrow-link {
-  color: #A99EFF;
+  color: #C0B7FF !important;
 }
 
 .dark .arrow-link:hover {
-  color: #FF8291;
+  color: #FF9AA6 !important;
 }
 
-/* Bordures et séparateurs */
+/* Séparateurs */
 .dark hr {
   border-color: var(--site-border);
 }
@@ -318,14 +350,117 @@ body {
 
 .dark input::placeholder,
 .dark textarea::placeholder {
-  color: #AAA5C5;
+  color: var(--site-muted);
 }
 
-/* Liens et boutons */
+/* Accessibilité clavier */
 .dark button:focus-visible,
 .dark a:focus-visible {
-  outline-color: #A99EFF;
+  outline-color: #C0B7FF;
 }
+
+/* Transitions */
+body,
+.soft-card,
+header {
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+/* Fonds roses en mode sombre */
+.dark [class*="bg-[#FFF0F2]"],
+.dark [class*="bg-[#FFE"],
+.dark [class*="bg-[#FDE"],
+.dark [class*="bg-[#FCE"] {
+  background-color: #35204F !important;
+  color: #FFFFFF !important;
+}
+
+/* Texte et éléments à l'intérieur des fonds roses */
+.dark [class*="bg-[#FFF0F2]"] p,
+.dark [class*="bg-[#FFF0F2]"] span,
+.dark [class*="bg-[#FFF0F2]"] h2,
+.dark [class*="bg-[#FFF0F2]"] h3 {
+  color: #FFFFFF !important;
+}
+
+/* Flèches et boutons de navigation des projets */
+.dark .project-arrow,
+.dark .project-card button,
+.dark .project-card a {
+  color: #C0B7FF !important;
+}
+
+.dark .project-arrow:hover,
+.dark .project-card button:hover,
+.dark .project-card a:hover {
+  color: #FF9AA6 !important;
+}
+
+/* Titres trop foncés en mode sombre */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #F5F3FF !important;
+}
+
+/* Conserver les couleurs des petits titres décoratifs */
+.dark .section-kicker,
+.dark .handwritten-note {
+  color: #FF9AA6 !important;
+}
+
+/* Boutons ronds des flèches du carrousel */
+.dark button.rounded-full {
+  background-color: #211B5C !important;
+  color: #C0B7FF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Icônes des flèches */
+.dark button.rounded-full svg {
+  color: #C0B7FF !important;
+  stroke: #C0B7FF !important;
+}
+
+/* Survol des flèches */
+.dark button.rounded-full:hover {
+  background-color: #352A78 !important;
+}
+
+/* ========================================
+   CORRECTIONS GRAND ORAL CITOYEN
+======================================== */
+
+/* Section bilan */
+.dark .bilan-section {
+  background-color: #35204F !important;
+}
+
+/* Grand titre du bilan */
+.dark .bilan-title {
+  color: #F5F3FF !important;
+}
+
+/* Paragraphes du bilan */
+.dark .bilan-section p {
+  color: #F5F3FF;
+}
+
+/* Pastilles de compétences */
+.dark .bilan-section span {
+  background-color: #211B5C;
+  color: #F5F3FF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Légendes des images */
+.dark .gallery-caption {
+  color: #F5F3FF !important;
+}
+
 
 /* Respect des préférences de mouvement */
 @media (prefers-reduced-motion: reduce) {

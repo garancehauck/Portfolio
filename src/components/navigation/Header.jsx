@@ -1,15 +1,30 @@
 
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { t } = useTranslation("navigation");
 
+  // Récupérer le thème choisi précédemment
+  const [isDark, setIsDark] = useState(() => {
+    return localStorage.getItem("aid-moi-theme") === "dark";
+  });
+
+  const { t } = useTranslation("navigation");
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Appliquer le thème sur tout le site et mémoriser le choix
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+    localStorage.setItem("aid-moi-theme", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  const toggleTheme = () => {
+    setIsDark((previousTheme) => !previousTheme);
+  };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -51,7 +66,6 @@ const Header = () => {
     >
       {/* BARRE PRINCIPALE */}
       <div className="flex items-center justify-between gap-4">
-
         {/* IDENTITÉ AID'& MOI */}
         <Link
           to="/"
@@ -78,52 +92,72 @@ const Header = () => {
           </span>
         </Link>
 
-        {/* BOUTON MENU MOBILE */}
-        <button
-          type="button"
-          className="rounded-lg p-2 text-white transition-colors hover:bg-white/15 focus:bg-white/15 lg:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? (
-            <X size={28} strokeWidth={2.5} />
-          ) : (
-            <Menu size={28} strokeWidth={2.5} />
-          )}
-        </button>
-
         {/* NAVIGATION DESKTOP */}
-        <nav
-          aria-label="Navigation principale"
-          className="hidden lg:block"
-        >
-          <ul className="flex items-center gap-1 text-xs font-bold xl:gap-2 xl:text-sm">
-            {navItems.map((item) => (
-              <li
-                key={item.path || item.id}
-                className="rounded-lg transition-colors duration-200 hover:bg-white/15"
-              >
-                {item.path ? (
-                  <Link
-                    to={item.path}
-                    className="block px-3 py-2.5"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleNavigation(item.id)}
-                    className="cursor-pointer px-3 py-2.5"
-                  >
-                    {item.label}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="hidden items-center gap-3 lg:flex">
+          <nav aria-label="Navigation principale">
+            <ul className="flex items-center gap-1 text-xs font-bold xl:gap-2 xl:text-sm">
+              {navItems.map((item) => (
+                <li
+                  key={item.path || item.id}
+                  className="rounded-lg transition-colors duration-200 hover:bg-white/15"
+                >
+                  {item.path ? (
+                    <Link to={item.path} className="block px-3 py-2.5">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigation(item.id)}
+                      className="cursor-pointer px-3 py-2.5"
+                    >
+                      {item.label}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* BOUTON MODE CLAIR / SOMBRE */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
+            aria-pressed={isDark}
+            title={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
+            className="rounded-lg p-2.5 text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            {isDark ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+        </div>
+
+        {/* BOUTONS MOBILES */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
+            aria-pressed={isDark}
+            className="rounded-lg p-2 text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            {isDark ? <Sun size={21} /> : <Moon size={21} />}
+          </button>
+
+          <button
+            type="button"
+            className="rounded-lg p-2 text-white transition-colors hover:bg-white/15 focus:bg-white/15"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? (
+              <X size={28} strokeWidth={2.5} />
+            ) : (
+              <Menu size={28} strokeWidth={2.5} />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* NAVIGATION MOBILE */}
@@ -163,7 +197,6 @@ const Header = () => {
 
       {/* PETIT SOULIGNEMENT DÉCORATIF */}
       <div className="absolute bottom-0 left-8 h-[2px] w-16 rounded-full bg-[#F23850] max-lg:hidden" />
-      
     </header>
   );
 };
