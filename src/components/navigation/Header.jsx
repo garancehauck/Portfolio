@@ -37,6 +37,7 @@ const Header = () => {
     { label: t("header.about"), id: "about-section" },
     { label: "Aid’& moi", path: "/aid-et-moi" },
     { label: t("header.projects"), id: "projects-section" },
+    { label: "Engagements", id: "engagements-section" },
     { label: t("header.skills"), id: "skills-section" },
     { label: "Contact", id: "contact-section" },
   ];

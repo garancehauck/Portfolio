@@ -6,6 +6,7 @@ import Home from "../components/Home";
 import About from "../components/About";
 import AidEtMoiPreview from "../components/AidEtMoiPreview";
 import Projects from "../components/Projects";
+import Engagements from "../components/Engagements";
 import Skills from "../components/Skills";
 import AcademicWork from "../components/AcademicWork";
 import Contact from "../components/Contact";
@@ -41,6 +42,7 @@ const HomePage = () => {
       <About />
       <AidEtMoiPreview />
       <Projects />
+      <Engagements />
       <Skills />
       <AcademicWork />
       <Contact />
