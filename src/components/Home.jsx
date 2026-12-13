@@ -48,7 +48,7 @@ const Home = () => {
           <div className="max-w-2xl">
 
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-white/70">
-              Ergothérapie · Technologie · Handicap
+              Ergothérapie · Handicap · Accessibilité · Innovation
             </p>
 
             <p className="mb-2 text-sm text-white/85 md:text-base">
@@ -56,18 +56,18 @@ const Home = () => {
             </p>
 
             <h1 className="mb-4 text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl lg:text-7xl">
-              Garance
+              Aid'&moi
               <br />
-              <span className="text-[#F23850]">Hauck.</span>
+              <span className="text-[#F23850]">Garance Hauck.</span>
             </h1>
 
             <p className="mb-5 max-w-lg text-sm leading-relaxed text-white/85 md:text-base">
-              Ergothérapeute de formation et diplômée d'un Master
-              Technologie et Handicap, je m'intéresse aux solutions
-              qui favorisent l'autonomie et rendent la technologie
-              accessible à tous.
-            </p>
-
+  Ergothérapeute de formation et diplômée d'un Master
+  Technologie et Handicap, je développe Aid’& moi autour
+  de l'accessibilité, du handicap et de l'innovation.
+  Mon objectif : mettre les compétences en ergothérapie
+  et les technologies au service de l'autonomie de chacun.
+</p>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
 
               <a
